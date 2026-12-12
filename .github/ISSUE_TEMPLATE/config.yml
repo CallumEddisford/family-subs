@@ -1,1 +1,11 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Installation and troubleshooting
+    url: https://github.com/CallumEddisford/family-subs/blob/main/docs/installation.md#troubleshooting
+    about: Check common setup, folder and playback problems.
+  - name: Subtitle guide
+    url: https://github.com/CallumEddisford/family-subs/blob/main/docs/operation.md
+    about: Learn how to label files, find subtitles and adjust timing.
+  - name: Security and privacy
+    url: https://github.com/CallumEddisford/family-subs/blob/main/SECURITY.md
+    about: Read how to report a vulnerability privately. Keep sensitive details out of issues.

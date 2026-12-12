@@ -30,6 +30,12 @@ test = [
   "pytest>=8,<10", "httpx2>=2.18,<3", "build>=1,<2", "ruff>=0.9,<1", "pip-audit>=2,<3"
 ]
 
+[project.urls]
+Homepage = "https://github.com/CallumEddisford/family-subs"
+Documentation = "https://github.com/CallumEddisford/family-subs/blob/main/docs/operation.md"
+Changelog = "https://github.com/CallumEddisford/family-subs/blob/main/CHANGELOG.md"
+Issues = "https://github.com/CallumEddisford/family-subs/issues"
+
 [project.scripts]
 familysubs = "familysubs.cli:main"
 

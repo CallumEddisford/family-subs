@@ -1478,8 +1478,11 @@ setupCombine($("#combine-dialog"), api, async (result) => {
 let previewRevision = 0;
 let previewReview = false;
 let previousFullPage = 0;
-$("#preview-dialog").addEventListener("close", () => {
+const previewDialog = $("#preview-dialog");
+const previewButtons = $$(".preview-pagination button, #preview-review");
+previewDialog.addEventListener("close", () => {
   previewRevision++;
+  previewButtons.forEach((button) => (button.disabled = false));
   previewReview = false;
   previousFullPage = 0;
   combined = null;
@@ -1498,7 +1501,7 @@ function combinedPage() {
     cues: cues.slice(previewOffset, previewOffset + 50),
   };
 }
-async function showPreview() {
+async function showPreview({ paging = false } = {}) {
   $("#preview-error").textContent = "";
   const revision = ++previewRevision;
   const navigation = navigationRevision;
@@ -1509,7 +1512,10 @@ async function showPreview() {
           ? `/jobs/${previewJob}/preview?offset=${previewOffset}${previewReview ? "&review=true" : ""}`
           : "/demo",
       );
+  // The browser clears dialog.open before it dispatches the close event.
+  // A late page response must never reopen a dismissed preview.
   if (
+    (paging && !previewDialog.open) ||
     revision !== previewRevision ||
     navigation !== navigationRevision ||
     $("#shell").hidden
@@ -1559,14 +1565,12 @@ async function showPreview() {
   $("#preview-previous").hidden = result.offset === 0;
   $("#preview-first").hidden = result.offset <= 50;
   $("#preview-last").hidden = result.offset + 100 >= result.total;
-  if (!$("#preview-dialog").open) $("#preview-dialog").showModal();
+  if (!paging && !previewDialog.open) previewDialog.showModal();
   $("#preview-body").scrollTop = 0;
 }
-$("#close-preview").addEventListener("click", () =>
-  $("#preview-dialog").close(),
-);
+$("#close-preview").addEventListener("click", () => previewDialog.close());
 function showPreviewError(error) {
-  if ($("#preview-dialog").open) {
+  if (previewDialog.open) {
     $("#preview-error").textContent = error.message;
     $("#preview-body").scrollTop = 0;
   } else {
@@ -1628,22 +1632,22 @@ async function changePreviewPage(delta, review = previewReview, focus = null) {
   previewReview = review;
   const revision = previewRevision + 1;
   previewOffset = Math.max(0, previewOffset + delta);
-  const buttons = $$(".preview-pagination button, #preview-review");
-  buttons.forEach((button) => (button.disabled = true));
+  previewButtons.forEach((button) => (button.disabled = true));
   try {
-    await showPreview();
-    if (revision === previewRevision && focus !== null) {
+    await showPreview({ paging: true });
+    if (revision === previewRevision && previewDialog.open && focus !== null) {
       const target = $("#preview-cues").children[focus - previewOffset];
       target?.focus({ preventScroll: true });
       target?.scrollIntoView({ block: "center" });
     }
   } catch (error) {
-    if (revision !== previewRevision) return;
+    if (revision !== previewRevision || !previewDialog.open) return;
     previewOffset = previous;
     previewReview = wasReview;
     showPreviewError(error);
   } finally {
-    buttons.forEach((button) => (button.disabled = false));
+    if (revision === previewRevision)
+      previewButtons.forEach((button) => (button.disabled = false));
   }
 }
 window.addEventListener("beforeunload", (event) => {

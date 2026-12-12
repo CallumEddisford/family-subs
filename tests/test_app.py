@@ -304,7 +304,7 @@ def test_preview_separates_processing_details_from_review_warnings(client, tmp_p
     store = client.app.state.store
     store.set("settings", Settings(roots=[str(tmp_path)]).model_dump())
     output = tmp_path / "test.mul.srt"
-    output.write_text("1\n00:00:01,000 --> 00:00:03,000\n你好\nHello\n")
+    output.write_text("1\n00:00:01,000 --> 00:00:03,000\n你好\nHello\n", encoding="utf-8")
     with store.connect() as db:
         db.execute(
             "INSERT INTO jobs(item_id,signature,state,output,warnings,notes,created,updated) VALUES ('x','x','done',?,'[]',?,1,1)",

@@ -51,11 +51,18 @@ def test_file_error_explains_the_actual_problem_without_raw_details(number, savi
     assert "private" not in message
 
 
+def test_windows_quota_code_is_recognised_despite_its_socket_alias(monkeypatch):
+    monkeypatch.setattr(errno, "EDQUOT", 10069, raising=False)
+    monkeypatch.setitem(errno.errorcode, 10069, "WSAEDQUOT")
+    assert "storage limit" in file_error_message(OSError(10069, ""), True)
+
+
 def test_unavailable_platform_error_codes_do_not_hide_a_storage_problem(monkeypatch):
     for name in ("ENOTSUP", "EOPNOTSUPP", "EDQUOT"):
         monkeypatch.delattr(errno, name, raising=False)
     assert "not enough space" in file_error_message(OSError(errno.ENOSPC, ""), True)
     assert "no longer available" in file_error_message(OSError(errno.ENOENT, ""), False)
+    assert "could not finish saving" in file_error_message(OSError(), True)
 
 
 @pytest.mark.parametrize("number", [errno.EACCES, errno.ENOSYS])
