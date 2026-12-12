@@ -692,6 +692,22 @@ test("polished empty, error, artwork and activity states at desktop and narrow w
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    // Wider system fonts must not push Settings past the edge of the phone.
+    const navigation = page.getByRole("navigation", {
+      name: "Main navigation",
+    });
+    const signOut = await page.locator("#mobile-logout").boundingBox();
+    expect((await navigation.boundingBox()).y).toBeGreaterThanOrEqual(
+      signOut.y + signOut.height,
+    );
+    const { needed, available } = await navigation.evaluate((nav) => {
+      const buttons = nav.querySelectorAll("button");
+      for (const button of buttons) button.style.letterSpacing = "0.08em";
+      const widths = { needed: nav.scrollWidth, available: nav.clientWidth };
+      for (const button of buttons) button.style.letterSpacing = "";
+      return widths;
+    });
+    expect(needed).toBeLessThanOrEqual(available);
     await accessible(page);
   }
   await screenshot(page, "narrow-activity-states");
@@ -922,11 +938,26 @@ test("queue pause, cancel, retry, resume, generated preview and missing-file err
   });
   await page.getByRole("button", { name: "Next 50 captions" }).click();
   await started;
+  // A native dialog loses its open attribute before the browser delivers
+  // "close". Hold that event so the response reliably lands in between.
+  const dialog = page.locator("#preview-dialog");
+  await dialog.evaluate((node) => {
+    node.addEventListener(
+      "close",
+      (event) => {
+        event.stopImmediatePropagation();
+        node.dataset.closePending = "true";
+      },
+      { capture: true, once: true },
+    );
+  });
   await page.keyboard.press("Escape");
-  await expect(page.locator("#preview-dialog")).not.toHaveAttribute("open");
+  await expect(dialog).not.toHaveAttribute("open");
+  await expect(dialog).toHaveAttribute("data-close-pending", "true");
   release();
   await expect(page.locator("#preview-more")).toBeEnabled();
-  await expect(page.locator("#preview-dialog")).not.toHaveAttribute("open");
+  await expect(dialog).not.toHaveAttribute("open");
+  await dialog.dispatchEvent("close");
   await page.unroute("**/api/jobs/*/preview?offset=50");
 
   await page.route("**/api/jobs/*/preview?offset=0", (route) =>

@@ -1,10 +1,11 @@
 name: Bug report
 description: Report a reproducible problem without sharing credentials or private media.
+labels: ["bug"]
 body:
   - type: textarea
     attributes:
       label: What happened?
-      description: Describe expected and actual behavior. Do not include tokens, passwords or personal media.
+      description: Describe what you expected and what happened. For subtitle issues, include both languages in line order and where each track came from. Leave out tokens, passwords, setup links and personal media.
     validations:
       required: true
   - type: textarea

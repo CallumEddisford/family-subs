@@ -545,7 +545,7 @@ dialog::backdrop {
     padding: 32px 24px 48px;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 540px) {
   .sidebar nav {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -553,8 +553,13 @@ dialog::backdrop {
   .nav-item {
     flex-direction: column;
     gap: 4px;
-    padding: 8px 3px;
+    padding: 8px 0;
     min-width: 0;
+  }
+}
+@media (max-width: 380px) {
+  .sidebar {
+    padding-inline: 12px;
   }
   .heading-row {
     flex-wrap: wrap;

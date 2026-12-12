@@ -132,7 +132,8 @@ def file_error_message(error, saving):
                 "Give the account running Family Subs permission to create files in that folder, then try again."
             )
         return "Family Subs cannot open this video or one of its subtitle files. Check that its account can read the video folder and its files, then try again."
-    if name in {"ENOSPC", "EDQUOT"}:
+    # Windows can report EDQUOT under a different name in errno.errorcode.
+    if error.errno == errno.ENOSPC or (hasattr(errno, "EDQUOT") and error.errno == errno.EDQUOT):
         return "There is not enough space available to Family Subs. Free some space or check its storage limit, then try again."
     if error.errno == errno.EROFS:
         return "This folder is on storage that currently allows reading only. Enable writing to the media folder, then try again."

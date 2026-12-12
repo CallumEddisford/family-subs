@@ -1,5 +1,6 @@
 name: Feature request
 description: Suggest an improvement to subtitles or the shared-screen experience.
+labels: ["enhancement"]
 body:
   - type: textarea
     attributes:
