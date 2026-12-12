@@ -202,7 +202,9 @@ def test_unreadable_result_is_blocked_without_creating_output(library):
     engine, video = library
     for suffix, text in (("en", "Hello"), ("zh-TW", "你好")):
         source = video.with_name(f"Family film.{suffix}.srt")
-        source.write_text(compose([Cue(i * 1000, i * 1000 + 80, text) for i in range(20)]))
+        source.write_text(
+            compose([Cue(i * 1000, i * 1000 + 80, text) for i in range(20)]), encoding="utf-8"
+        )
     before = {p: p.read_bytes() for p in video.parent.iterdir()}
     job = run_one(engine)
     assert job["state"] == "blocked"
@@ -337,9 +339,9 @@ def test_incompatible_local_subtitle_uses_alternative_without_download(library, 
     from familysubs.subtitles import Cue, compose
 
     engine, video = library
-    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 1080, "壞")]))
+    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 1080, "壞")]), encoding="utf-8")
     alternative = video.with_suffix(".zh-HK.srt")
-    alternative.write_text(compose([Cue(1000, 3000, "我們一起看吧。")]))
+    alternative.write_text(compose([Cue(1000, 3000, "我們一起看吧。")]), encoding="utf-8")
     before = {p: p.read_bytes() for p in video.parent.iterdir()}
     monkeypatch.setattr(
         "familysubs.engine.download_subtitle", lambda *a, **kw: pytest.fail("Unnecessary download")
@@ -359,7 +361,7 @@ def test_recovery_can_replace_both_languages_and_never_enables_translation(libra
     engine, video = library
     for suffix, text in [("en", "short"), ("zh-TW", "短")]:
         video.with_suffix("." + suffix + ".srt").write_text(
-            compose([Cue(i * 1000, i * 1000 + 80, text) for i in range(20)])
+            compose([Cue(i * 1000, i * 1000 + 80, text) for i in range(20)]), encoding="utf-8"
         )
     config = engine.store.settings()
     config.subdl_enabled = True
@@ -391,7 +393,7 @@ def test_failed_recovery_keeps_output_absent_and_quota_failure_visible(library, 
     from familysubs.subtitles import Cue, compose
 
     engine, video = library
-    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 1080, "短")]))
+    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 1080, "短")]), encoding="utf-8")
     config = engine.store.settings()
     config.opensubtitles_enabled = True
     config.opensubtitles_key = "synthetic"
@@ -413,8 +415,8 @@ def test_review_quality_triggers_recovery_before_saving(library, monkeypatch):
     from familysubs.subtitles import Cue, compose
 
     engine, video = library
-    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 2500, "初始")]))
-    video.with_suffix(".zh-HK.srt").write_text(compose([Cue(1000, 3000, "更好")]))
+    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 2500, "初始")]), encoding="utf-8")
+    video.with_suffix(".zh-HK.srt").write_text(compose([Cue(1000, 3000, "更好")]), encoding="utf-8")
     monkeypatch.setattr("familysubs.engine.embedded", lambda *a, **kw: None)
     job = run_one(engine)
     assert job["state"] == "done", job
@@ -427,7 +429,7 @@ def test_review_keeps_best_valid_pair_after_alternatives_exhausted(library, monk
     from familysubs.subtitles import Cue, compose
 
     engine, video = library
-    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 2500, "較好")]))
+    video.with_suffix(".zh-TW.srt").write_text(compose([Cue(1000, 2500, "較好")]), encoding="utf-8")
     config = engine.store.settings()
     config.subdl_enabled = True
     config.subdl_key = "synthetic"
@@ -465,7 +467,9 @@ def test_notes_migration_preserves_existing_review_evidence(tmp_path):
 def test_invalid_preferred_sidecar_uses_next_local_file_before_provider(library, monkeypatch):
     engine, video = library
     video.with_suffix(".zh-TW.srt").write_text("damaged")
-    video.with_suffix(".zh-HK.srt").write_text("1\n00:00:01,000 --> 00:00:03,000\n你好\n")
+    video.with_suffix(".zh-HK.srt").write_text(
+        "1\n00:00:01,000 --> 00:00:03,000\n你好\n", encoding="utf-8"
+    )
     monkeypatch.setattr(
         "familysubs.engine.embedded",
         lambda *a, **kw: pytest.fail("Should use available local source"),
