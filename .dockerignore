@@ -1,0 +1,14 @@
+# Keep media, local settings and development files out of the build context.
+**
+!pyproject.toml
+!constraints.txt
+!README.md
+!LICENSE
+!src/familysubs/*.py
+!src/familysubs/data/languages.json
+!src/familysubs/static/*.html
+!src/familysubs/static/*.js
+!src/familysubs/static/*.css
+!src/familysubs/static/*.svg
+!src/familysubs/static/icons/*.svg
+!src/familysubs/static/icons/LICENSE

@@ -1,0 +1,21 @@
+[Unit]
+Description=Family Subs bilingual subtitle companion
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust user and paths for your installation. This account needs media write access.
+User=familysubs
+WorkingDirectory=/opt/familysubs
+ExecStart=/opt/familysubs/.venv/bin/familysubs --host 0.0.0.0 --no-browser --data-dir /var/lib/familysubs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=210
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

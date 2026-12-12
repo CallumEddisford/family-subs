@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta
+      name="description"
+      content="Create bilingual subtitles for Plex and your media folders. Choose two languages, create one subtitle file, and watch in your usual player."
+    />
+    <title>Family Subs · Bilingual subtitles</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/icons.css" />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/components.css" />
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <noscript
+      >Family Subs needs JavaScript enabled to manage your library.</noscript
+    >
+    <div id="startup" class="startup" role="status">
+      <p id="startup-message">Connecting to Family Subs…</p>
+      <button id="retry-connection" class="secondary">Retry connection</button>
+    </div>
+    <div id="auth" class="auth-screen" role="main" hidden>
+      <div class="auth-story">
+        <a class="brand" href="/"
+          ><img class="brand-icon" src="/static/mark.svg" alt="" /><span
+            >Family Subs</span
+          ></a
+        >
+        <div>
+          <div class="auth-slogan">One film.<br />Both your languages.</div>
+          <p>Create bilingual subtitles for Plex and your media folders.</p>
+          <div class="auth-captions">
+            <span lang="zh-Hant">今晚我們一起看電影吧。</span
+            ><span>Let's watch a film together tonight.</span>
+          </div>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <form id="auth-form" class="auth-form">
+          <h1 id="auth-title">Sign in to Family Subs</h1>
+          <p id="auth-description">Your subtitles, all in one place.</p>
+          <label id="setup-token-label" hidden
+            >Setup code<input id="setup-token" autocomplete="off" /><small
+              >Use the code from the setup link in your terminal.</small
+            ></label
+          ><label
+            >Password<input
+              id="password"
+              type="password"
+              aria-label="Password"
+              autocomplete="current-password"
+              aria-describedby="password-hint"
+              maxlength="1024"
+              required
+            /><small id="password-hint">Your dashboard password.</small></label
+          >
+          <p id="auth-error" class="error" role="alert"></p>
+          <button type="submit" class="primary" id="auth-submit">
+            Sign in
+            <span class="ui-icon icon-arrow-right" aria-hidden="true"></span>
+          </button>
+          <details class="auth-recovery">
+            <summary>Forgot your password?</summary>
+            <p>
+              Stop Family Subs, then run
+              <code>python3 run.py --reset-password</code> from its folder. Use
+              <code>py -3</code> on Windows.
+            </p>
+          </details>
+        </form>
+      </div>
+    </div>
+    <div id="shell" class="shell" hidden>
+      <a class="skip-link" href="#content">Skip to content</a>
+      <aside class="sidebar">
+        <a class="brand" href="#overview"
+          ><img class="brand-icon" src="/static/mark.svg" alt="" /><span
+            >Family Subs</span
+          ></a
+        >
+        <button
+          id="mobile-logout"
+          class="quiet mobile-logout"
+          aria-label="Sign out of Family Subs"
+        >
+          Sign out <span class="ui-icon icon-log-out" aria-hidden="true"></span>
+        </button>
+        <nav aria-label="Main navigation">
+          <button data-view="overview" class="nav-item active">
+            <span
+              class="ui-icon nav-icon icon-layout-dashboard"
+              aria-hidden="true"
+            ></span>
+            Overview</button
+          ><button data-view="library" class="nav-item">
+            <span
+              class="ui-icon nav-icon icon-library"
+              aria-hidden="true"
+            ></span>
+            Library
+            <span id="nav-count" class="nav-count" aria-hidden="true"
+              >0</span
+            ></button
+          ><button data-view="activity" class="nav-item">
+            <span
+              class="ui-icon nav-icon icon-activity"
+              aria-hidden="true"
+            ></span>
+            Activity
+          </button>
+          <div class="nav-divider"></div>
+          <button data-view="settings" class="nav-item">
+            <span
+              class="ui-icon nav-icon icon-sliders-horizontal"
+              aria-hidden="true"
+            ></span>
+            Settings
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <small id="app-version">Family Subs</small>
+          <button id="logout" class="quiet">
+            Sign out
+            <span class="ui-icon icon-log-out" aria-hidden="true"></span>
+          </button>
+        </div>
+      </aside>
+      <main>
+        <div
+          id="worker-status"
+          class="service-notice"
+          role="status"
+          hidden
+        ></div>
+        <div id="content" class="content" tabindex="-1"></div>
+      </main>
+    </div>
+    <dialog id="folder-dialog" aria-labelledby="folder-title">
+      <div class="dialog-header">
+        <h2 id="folder-title">Choose a media folder</h2>
+        <button
+          id="close-folder"
+          class="icon-button"
+          aria-label="Close folder browser"
+        >
+          <span class="ui-icon icon-x" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="help">Browse folders on the device running Family Subs.</p>
+      <form id="folder-location-form" class="folder-location">
+        <label
+          >Folder location<input
+            id="folder-location"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+        <button class="secondary" type="submit">Open folder</button>
+      </form>
+      <div class="inline-actions">
+        <button id="folder-up" class="secondary small" disabled>
+          Up one folder</button
+        ><button id="folder-home" class="secondary small">Home folder</button>
+      </div>
+      <p id="folder-error" class="error" role="alert"></p>
+      <div
+        id="folder-list"
+        class="folder-list"
+        role="group"
+        aria-label="Subfolders"
+      ></div>
+      <p id="folder-note" class="help" role="status"></p>
+      <div class="dialog-footer">
+        <button id="cancel-folder" class="secondary">Cancel</button
+        ><button id="use-folder" class="primary" disabled>
+          Use this folder
+        </button>
+      </div>
+    </dialog>
+    <dialog id="combine-dialog" aria-labelledby="combine-title">
+      <form>
+        <div class="dialog-header">
+          <h2 id="combine-title">Combine two subtitle files</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="Close file selection"
+          >
+            <span class="ui-icon icon-x" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p>Choose two files for the same video.</p>
+        <div class="file-pair">
+          <label class="file-slot">
+            <span id="top-file-label">Top line</span>
+            <span aria-hidden="true" class="ui-icon icon-file-text"></span>
+            <strong data-name dir="auto">Choose a file</strong>
+            <input
+              type="file"
+              aria-labelledby="top-file-label"
+              accept=".srt,.vtt"
+              required
+            />
+          </label>
+          <button
+            type="button"
+            data-swap-files
+            class="icon-button"
+            aria-label="Swap files"
+            title="Swap files"
+          >
+            <span
+              class="ui-icon icon-arrow-left-right"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <label class="file-slot">
+            <span id="bottom-file-label">Bottom line</span>
+            <span aria-hidden="true" class="ui-icon icon-file-text"></span>
+            <strong data-name dir="auto">Choose a file</strong>
+            <input
+              type="file"
+              aria-labelledby="bottom-file-label"
+              accept=".srt,.vtt"
+              required
+            />
+          </label>
+        </div>
+        <p class="help">SRT or WebVTT · Up to 8 MB each</p>
+        <details id="timing">
+          <summary>Adjust timing</summary>
+          <p class="help">
+            Move one line to match the other. Leave seconds blank for automatic
+            timing.
+          </p>
+          <div class="timing-fields">
+            <label
+              >Move
+              <select id="shift-line">
+                <option value="top-later">Top line later</option>
+                <option value="top-earlier">Top line earlier</option>
+                <option value="bottom-later">Bottom line later</option>
+                <option value="bottom-earlier">Bottom line earlier</option>
+              </select>
+            </label>
+            <label
+              >Seconds
+              <input
+                id="shift-seconds"
+                type="number"
+                min="0"
+                max="600"
+                step="0.001"
+                inputmode="decimal"
+                placeholder="Automatic"
+              />
+            </label>
+          </div>
+        </details>
+        <p class="error" role="alert"></p>
+        <div class="dialog-footer">
+          <small
+            >Only your Family Subs server receives the subtitles. It keeps no
+            copy.</small
+          >
+          <button type="submit" class="primary" disabled>
+            Preview subtitles
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="preview-dialog" aria-labelledby="preview-title">
+      <div class="dialog-header">
+        <div>
+          <h2 id="preview-title">Subtitle preview</h2>
+        </div>
+        <button
+          id="close-preview"
+          class="icon-button"
+          aria-label="Close preview"
+        >
+          <span class="ui-icon icon-x" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div
+        id="preview-body"
+        class="dialog-body"
+        tabindex="0"
+        aria-label="Subtitle captions"
+      >
+        <div id="preview-warning"></div>
+        <p id="preview-instructions" class="help"></p>
+        <div id="preview-file" class="preview-file" hidden>
+          <span id="preview-filename" dir="auto"></span>
+          <button id="download-subtitles" class="secondary small">
+            Download SRT
+          </button>
+        </div>
+        <p id="preview-error" class="error" role="alert"></p>
+        <button
+          id="preview-review"
+          class="secondary small"
+          type="button"
+          hidden
+        ></button>
+        <div id="preview-cues"></div>
+      </div>
+      <div class="dialog-footer">
+        <span id="preview-count" aria-live="polite"></span>
+        <div class="preview-pagination">
+          <button id="preview-first" class="secondary small" hidden>
+            First page
+          </button>
+          <button id="preview-previous" class="secondary small">
+            Previous 50</button
+          ><button id="preview-more" class="secondary small">
+            Next 50 captions
+          </button>
+          <button id="preview-last" class="secondary small" hidden>
+            Last page
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="language-dialog" aria-labelledby="language-title">
+      <form id="language-form">
+        <div class="dialog-header">
+          <div>
+            <h2 id="language-title">Choose languages</h2>
+          </div>
+          <button
+            type="button"
+            id="close-languages"
+            class="icon-button"
+            aria-label="Close language choices"
+          >
+            <span class="ui-icon icon-x" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="help">Your choice is saved for this video only.</p>
+        <label class="toggle-line"
+          ><span>Use my usual languages</span
+          ><input type="checkbox" id="use-default-languages"
+        /></label>
+        <p id="usual-language-pair" class="language-pair-summary"></p>
+        <div id="custom-languages">
+          <div
+            class="field-grid language-pair"
+            id="video-language-fields"
+          ></div>
+          <label id="video-chinese-label"
+            >Chinese wording<select id="video-chinese">
+              <option>Taiwan</option>
+              <option>Hong Kong</option>
+            </select></label
+          >
+        </div>
+        <section id="video-files" hidden>
+          <h3>Files without language labels</h3>
+          <p class="help">
+            Choose a file’s language to use it before other sources. The file
+            stays unchanged.
+          </p>
+          <div id="file-languages"></div>
+        </section>
+        <div id="video-language-support"></div>
+        <p class="error" id="language-error" role="alert"></p>
+        <div class="dialog-footer">
+          <button type="button" id="cancel-languages" class="secondary">
+            Cancel</button
+          ><button type="submit" id="create-with-languages" class="primary">
+            Create subtitles
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="language-picker-dialog" aria-labelledby="language-picker-title">
+      <div class="dialog-header">
+        <h2 id="language-picker-title">Choose a language</h2>
+        <button
+          type="button"
+          class="icon-button"
+          data-language-close
+          aria-label="Close language search"
+        >
+          <span class="ui-icon icon-x" aria-hidden="true"></span>
+        </button>
+      </div>
+      <label class="language-search-label" for="language-search"
+        >Search languages</label
+      >
+      <input
+        id="language-search"
+        type="search"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="true"
+        aria-controls="language-results"
+        autocomplete="off"
+        placeholder="Name or language code…"
+      />
+      <p class="help" data-language-count role="status" aria-live="polite"></p>
+      <div id="language-results" role="listbox" aria-label="Languages"></div>
+      <button type="button" class="secondary small" data-language-more>
+        Show more languages
+      </button>
+      <div data-language-support></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

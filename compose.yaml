@@ -1,0 +1,25 @@
+services:
+  familysubs:
+    build: .
+    ports:
+      - "8787:8787"
+    # Set FAMILYSUBS_USER if your media uses another UID:GID.
+    user: "${FAMILYSUBS_USER:-1000:1000}"
+    volumes:
+      - familysubs-data:/data
+      # Set MEDIA_DIR or replace /path/to/media with an existing folder.
+      - type: bind
+        source: "${MEDIA_DIR:-/path/to/media}"
+        target: /media
+        bind:
+          create_host_path: false
+    stop_grace_period: 210s
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 384m
+
+volumes:
+  familysubs-data:

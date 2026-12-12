@@ -1,0 +1,23 @@
+{
+  "name": "family-subs-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write src/familysubs/static tests/frontend tests/browser/*.js playwright.config.js scripts/*.mjs",
+    "check": "npm run icons:check && prettier --check src/familysubs/static tests/frontend tests/browser/*.js playwright.config.js scripts/*.mjs && node --check src/familysubs/static/app.js",
+    "test": "node --test tests/frontend/*.test.js",
+    "test:browser": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "icons": "node scripts/icons.mjs",
+    "icons:check": "node scripts/icons.mjs --check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.66.0",
+    "lucide-static": "1.90.0",
+    "prettier": "3.9.10"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

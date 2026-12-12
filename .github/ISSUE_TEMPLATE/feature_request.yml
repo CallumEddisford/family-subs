@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement to subtitles or the shared-screen experience.
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to do?
+      description: Tell us about the problem or a confusing step in your workflow.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What would make it better?
+      description: Describe the behavior you would like, with an example if helpful.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Alternatives or context
+      description: Optional. Avoid sharing credentials or private media.

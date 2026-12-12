@@ -1,0 +1,10 @@
+include run.py Dockerfile compose.yaml .dockerignore constraints.txt
+include CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md
+include package.json package-lock.json playwright.config.js
+include .editorconfig .gitattributes .prettierignore .gitignore
+recursive-include deploy *.service
+recursive-include scripts *.py *.mjs
+recursive-include tests *.py *.js
+recursive-include docs *.md *.svg *.png
+include src/familysubs/data/languages.json
+recursive-include src/familysubs/static *.js *.html *.css *.svg LICENSE

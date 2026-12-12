@@ -1,0 +1,1666 @@
+{
+  "reviewed": "2026-12-12",
+  "languages": {
+    "af": {
+      "name": "Afrikaans",
+      "aliases": [
+        "af",
+        "afr"
+      ],
+      "search_names": [
+        "Afrikaans"
+      ]
+    },
+    "sq": {
+      "name": "Albanian",
+      "aliases": [
+        "alb",
+        "sq",
+        "sqi"
+      ],
+      "search_names": [
+        "Albanian"
+      ],
+      "native_name": "shqip"
+    },
+    "ar": {
+      "name": "Arabic",
+      "aliases": [
+        "ar",
+        "ara"
+      ],
+      "search_names": [
+        "Arabic"
+      ],
+      "native_name": "العربية"
+    },
+    "eu": {
+      "name": "Basque",
+      "aliases": [
+        "baq",
+        "eu",
+        "eus"
+      ],
+      "search_names": [
+        "Basque"
+      ],
+      "native_name": "euskara"
+    },
+    "bn": {
+      "name": "Bengali",
+      "aliases": [
+        "ben",
+        "bn"
+      ],
+      "search_names": [
+        "Bangla",
+        "Bengali"
+      ],
+      "native_name": "বাংলা"
+    },
+    "bs": {
+      "name": "Bosnian",
+      "aliases": [
+        "bos",
+        "bs"
+      ],
+      "search_names": [
+        "Bosnian"
+      ],
+      "native_name": "bosanski"
+    },
+    "bg": {
+      "name": "Bulgarian",
+      "aliases": [
+        "bg",
+        "bul"
+      ],
+      "search_names": [
+        "Bulgarian"
+      ],
+      "native_name": "български"
+    },
+    "my": {
+      "name": "Burmese",
+      "aliases": [
+        "bur",
+        "my",
+        "mya"
+      ],
+      "search_names": [
+        "Burmese"
+      ],
+      "native_name": "မြန်မာ"
+    },
+    "ca": {
+      "name": "Catalan",
+      "aliases": [
+        "ca",
+        "cat"
+      ],
+      "search_names": [
+        "Catalan"
+      ],
+      "native_name": "català"
+    },
+    "yue": {
+      "name": "Cantonese",
+      "aliases": [
+        "yue"
+      ],
+      "search_names": [
+        "Chinese, Yue",
+        "Yue Chinese"
+      ],
+      "native_name": "粵語"
+    },
+    "zh-Hans": {
+      "name": "Simplified Chinese",
+      "aliases": [
+        "chi",
+        "chs",
+        "zh",
+        "zh-cn",
+        "zh-hans",
+        "zh-hans-cn",
+        "zh-hans-sg",
+        "zho"
+      ],
+      "search_names": [
+        "Simplified Chinese"
+      ],
+      "native_name": "简体中文"
+    },
+    "zh-Hant": {
+      "name": "Traditional Chinese",
+      "aliases": [
+        "cht",
+        "zh-hant",
+        "zh-hant-hk",
+        "zh-hant-tw",
+        "zh-hk",
+        "zh-tw",
+        "zht"
+      ],
+      "search_names": [
+        "Traditional Chinese"
+      ],
+      "native_name": "繁體中文"
+    },
+    "hr": {
+      "name": "Croatian",
+      "aliases": [
+        "hr",
+        "hrv",
+        "scr"
+      ],
+      "search_names": [
+        "Croatian"
+      ],
+      "native_name": "hrvatski"
+    },
+    "cs": {
+      "name": "Czech",
+      "aliases": [
+        "ces",
+        "cs",
+        "cze"
+      ],
+      "search_names": [
+        "Czech"
+      ],
+      "native_name": "čeština"
+    },
+    "da": {
+      "name": "Danish",
+      "aliases": [
+        "da",
+        "dan"
+      ],
+      "search_names": [
+        "Danish"
+      ],
+      "native_name": "dansk"
+    },
+    "nl": {
+      "name": "Dutch",
+      "aliases": [
+        "dut",
+        "nl",
+        "nld"
+      ],
+      "search_names": [
+        "Dutch"
+      ],
+      "native_name": "Nederlands"
+    },
+    "en": {
+      "name": "English",
+      "aliases": [
+        "en",
+        "eng"
+      ],
+      "search_names": [
+        "English"
+      ]
+    },
+    "et": {
+      "name": "Estonian",
+      "aliases": [
+        "est",
+        "et"
+      ],
+      "search_names": [
+        "Estonian"
+      ],
+      "native_name": "eesti"
+    },
+    "fil": {
+      "name": "Filipino (Tagalog)",
+      "aliases": [
+        "fil",
+        "tl",
+        "tgl"
+      ],
+      "search_names": [
+        "Filipino",
+        "Tagalog"
+      ]
+    },
+    "fi": {
+      "name": "Finnish",
+      "aliases": [
+        "fi",
+        "fin"
+      ],
+      "search_names": [
+        "Finnish"
+      ],
+      "native_name": "suomi"
+    },
+    "fr": {
+      "name": "French",
+      "aliases": [
+        "fr",
+        "fra",
+        "fre"
+      ],
+      "search_names": [
+        "French"
+      ],
+      "native_name": "français"
+    },
+    "fr-CA": {
+      "name": "French (Canada)",
+      "aliases": [
+        "fr-ca",
+        "fra-ca",
+        "fre-ca"
+      ],
+      "search_names": [
+        "French (Canada)"
+      ],
+      "native_name": "français canadien"
+    },
+    "fr-FR": {
+      "name": "French (France)",
+      "aliases": [
+        "fr-fr",
+        "fra-fr",
+        "fre-fr"
+      ],
+      "search_names": [
+        "French (France)"
+      ],
+      "native_name": "français (France)"
+    },
+    "gl": {
+      "name": "Galician",
+      "aliases": [
+        "gl",
+        "glg"
+      ],
+      "search_names": [
+        "Galician"
+      ],
+      "native_name": "galego"
+    },
+    "de": {
+      "name": "German",
+      "aliases": [
+        "de",
+        "deu",
+        "ger"
+      ],
+      "search_names": [
+        "German"
+      ],
+      "native_name": "Deutsch"
+    },
+    "el": {
+      "name": "Greek",
+      "aliases": [
+        "el",
+        "ell",
+        "gre"
+      ],
+      "search_names": [
+        "Greek, Modern (1453-)",
+        "Modern Greek (1453-)"
+      ],
+      "native_name": "Ελληνικά"
+    },
+    "gu": {
+      "name": "Gujarati",
+      "aliases": [
+        "gu",
+        "guj"
+      ],
+      "search_names": [
+        "Gujarati"
+      ],
+      "native_name": "ગુજરાતી"
+    },
+    "he": {
+      "name": "Hebrew",
+      "aliases": [
+        "he",
+        "heb",
+        "iw"
+      ],
+      "search_names": [
+        "Hebrew"
+      ],
+      "native_name": "עברית"
+    },
+    "hi": {
+      "name": "Hindi",
+      "aliases": [
+        "hi",
+        "hin"
+      ],
+      "search_names": [
+        "Hindi"
+      ],
+      "native_name": "हिन्दी"
+    },
+    "hu": {
+      "name": "Hungarian",
+      "aliases": [
+        "hu",
+        "hun"
+      ],
+      "search_names": [
+        "Hungarian"
+      ],
+      "native_name": "magyar"
+    },
+    "is": {
+      "name": "Icelandic",
+      "aliases": [
+        "ice",
+        "is",
+        "isl"
+      ],
+      "search_names": [
+        "Icelandic"
+      ],
+      "native_name": "íslenska"
+    },
+    "id": {
+      "name": "Indonesian",
+      "aliases": [
+        "id",
+        "in",
+        "ind"
+      ],
+      "search_names": [
+        "Indonesian"
+      ],
+      "native_name": "Indonesia"
+    },
+    "ga": {
+      "name": "Irish",
+      "aliases": [
+        "ga",
+        "gle"
+      ],
+      "search_names": [
+        "Irish"
+      ],
+      "native_name": "Gaeilge"
+    },
+    "it": {
+      "name": "Italian",
+      "aliases": [
+        "it",
+        "ita"
+      ],
+      "search_names": [
+        "Italian"
+      ],
+      "native_name": "italiano"
+    },
+    "ja": {
+      "name": "Japanese",
+      "aliases": [
+        "ja",
+        "jpn"
+      ],
+      "search_names": [
+        "Japanese"
+      ],
+      "native_name": "日本語"
+    },
+    "kn": {
+      "name": "Kannada",
+      "aliases": [
+        "kan",
+        "kn"
+      ],
+      "search_names": [
+        "Kannada"
+      ],
+      "native_name": "ಕನ್ನಡ"
+    },
+    "ko": {
+      "name": "Korean",
+      "aliases": [
+        "ko",
+        "kor"
+      ],
+      "search_names": [
+        "Korean"
+      ],
+      "native_name": "한국어"
+    },
+    "ku": {
+      "name": "Kurdish",
+      "aliases": [
+        "ku",
+        "kur"
+      ],
+      "search_names": [
+        "Kurdish"
+      ],
+      "native_name": "kurdî (kurmancî)"
+    },
+    "lv": {
+      "name": "Latvian",
+      "aliases": [
+        "lav",
+        "lv"
+      ],
+      "search_names": [
+        "Latvian"
+      ],
+      "native_name": "latviešu"
+    },
+    "lt": {
+      "name": "Lithuanian",
+      "aliases": [
+        "lit",
+        "lt"
+      ],
+      "search_names": [
+        "Lithuanian"
+      ],
+      "native_name": "lietuvių"
+    },
+    "mk": {
+      "name": "Macedonian",
+      "aliases": [
+        "mac",
+        "mk",
+        "mkd"
+      ],
+      "search_names": [
+        "Macedonian"
+      ],
+      "native_name": "македонски"
+    },
+    "ms": {
+      "name": "Malay",
+      "aliases": [
+        "may",
+        "ms",
+        "msa"
+      ],
+      "search_names": [
+        "Malay (macrolanguage)"
+      ],
+      "native_name": "Melayu"
+    },
+    "ml": {
+      "name": "Malayalam",
+      "aliases": [
+        "mal",
+        "ml"
+      ],
+      "search_names": [
+        "Malayalam"
+      ],
+      "native_name": "മലയാളം"
+    },
+    "mr": {
+      "name": "Marathi",
+      "aliases": [
+        "mar",
+        "mr"
+      ],
+      "search_names": [
+        "Marathi"
+      ],
+      "native_name": "मराठी"
+    },
+    "ne": {
+      "name": "Nepali",
+      "aliases": [
+        "ne",
+        "nep"
+      ],
+      "search_names": [
+        "Nepali (macrolanguage)"
+      ],
+      "native_name": "नेपाली"
+    },
+    "no": {
+      "name": "Norwegian",
+      "aliases": [
+        "no",
+        "nor"
+      ],
+      "search_names": [
+        "Norwegian"
+      ],
+      "native_name": "norsk"
+    },
+    "nb": {
+      "name": "Norwegian Bokmål",
+      "aliases": [
+        "nb",
+        "nob"
+      ],
+      "search_names": [
+        "Norwegian Bokmål"
+      ],
+      "native_name": "norsk bokmål"
+    },
+    "nn": {
+      "name": "Norwegian Nynorsk",
+      "aliases": [
+        "nn",
+        "nno"
+      ],
+      "search_names": [
+        "Norwegian Nynorsk"
+      ],
+      "native_name": "norsk nynorsk"
+    },
+    "fa": {
+      "name": "Persian",
+      "aliases": [
+        "fa",
+        "fas",
+        "per"
+      ],
+      "search_names": [
+        "Persian",
+        "Farsi",
+        "Farsi/Persian"
+      ],
+      "native_name": "فارسی"
+    },
+    "pl": {
+      "name": "Polish",
+      "aliases": [
+        "pl",
+        "pol"
+      ],
+      "search_names": [
+        "Polish"
+      ],
+      "native_name": "polski"
+    },
+    "pt": {
+      "name": "Portuguese",
+      "aliases": [
+        "por",
+        "pt"
+      ],
+      "search_names": [
+        "Portuguese"
+      ],
+      "native_name": "português"
+    },
+    "pt-BR": {
+      "name": "Portuguese (Brazil)",
+      "aliases": [
+        "br-pt",
+        "pb",
+        "pob",
+        "por-br",
+        "pt-br"
+      ],
+      "search_names": [
+        "Portuguese (Brazil)",
+        "Brazilian Portuguese"
+      ],
+      "native_name": "português (Brasil)"
+    },
+    "pa": {
+      "name": "Punjabi",
+      "aliases": [
+        "pa",
+        "pan"
+      ],
+      "search_names": [
+        "Panjabi"
+      ],
+      "native_name": "ਪੰਜਾਬੀ"
+    },
+    "ro": {
+      "name": "Romanian",
+      "aliases": [
+        "ro",
+        "ron",
+        "rum"
+      ],
+      "search_names": [
+        "Romanian"
+      ],
+      "native_name": "română"
+    },
+    "ru": {
+      "name": "Russian",
+      "aliases": [
+        "ru",
+        "rus"
+      ],
+      "search_names": [
+        "Russian"
+      ],
+      "native_name": "русский"
+    },
+    "sr": {
+      "name": "Serbian",
+      "aliases": [
+        "scc",
+        "sr",
+        "srp"
+      ],
+      "search_names": [
+        "Serbian"
+      ],
+      "native_name": "српски"
+    },
+    "sr-Cyrl": {
+      "name": "Serbian (Cyrillic)",
+      "aliases": [
+        "scc-cyrl",
+        "sr-cyrl",
+        "srp-cyrl"
+      ],
+      "search_names": [
+        "Serbian (Cyrillic)"
+      ],
+      "native_name": "српски (ћирилица)"
+    },
+    "sr-Latn": {
+      "name": "Serbian (Latin)",
+      "aliases": [
+        "scc-latn",
+        "sr-latn",
+        "srp-latn"
+      ],
+      "search_names": [
+        "Serbian (Latin)"
+      ],
+      "native_name": "srpski (latinica)"
+    },
+    "si": {
+      "name": "Sinhala",
+      "aliases": [
+        "si",
+        "sin"
+      ],
+      "search_names": [
+        "Sinhala"
+      ],
+      "native_name": "සිංහල"
+    },
+    "sk": {
+      "name": "Slovak",
+      "aliases": [
+        "sk",
+        "slk",
+        "slo"
+      ],
+      "search_names": [
+        "Slovak"
+      ],
+      "native_name": "slovenčina"
+    },
+    "sl": {
+      "name": "Slovenian",
+      "aliases": [
+        "sl",
+        "slv"
+      ],
+      "search_names": [
+        "Slovenian"
+      ],
+      "native_name": "slovenščina"
+    },
+    "es": {
+      "name": "Spanish",
+      "aliases": [
+        "es",
+        "spa"
+      ],
+      "search_names": [
+        "Spanish"
+      ],
+      "native_name": "español"
+    },
+    "es-419": {
+      "name": "Spanish (Latin America)",
+      "aliases": [
+        "es-419",
+        "es-la",
+        "spa-419",
+        "spl"
+      ],
+      "search_names": [
+        "Spanish (Latin America)"
+      ],
+      "native_name": "español latinoamericano"
+    },
+    "es-ES": {
+      "name": "Spanish (Spain)",
+      "aliases": [
+        "es-es",
+        "spa-es"
+      ],
+      "search_names": [
+        "Spanish (Spain)"
+      ],
+      "native_name": "español de España"
+    },
+    "sw": {
+      "name": "Swahili",
+      "aliases": [
+        "sw",
+        "swa"
+      ],
+      "search_names": [
+        "Swahili (macrolanguage)"
+      ],
+      "native_name": "Kiswahili"
+    },
+    "sv": {
+      "name": "Swedish",
+      "aliases": [
+        "sv",
+        "swe"
+      ],
+      "search_names": [
+        "Swedish"
+      ],
+      "native_name": "svenska"
+    },
+    "ta": {
+      "name": "Tamil",
+      "aliases": [
+        "ta",
+        "tam"
+      ],
+      "search_names": [
+        "Tamil"
+      ],
+      "native_name": "தமிழ்"
+    },
+    "te": {
+      "name": "Telugu",
+      "aliases": [
+        "te",
+        "tel"
+      ],
+      "search_names": [
+        "Telugu"
+      ],
+      "native_name": "తెలుగు"
+    },
+    "th": {
+      "name": "Thai",
+      "aliases": [
+        "th",
+        "tha"
+      ],
+      "search_names": [
+        "Thai"
+      ],
+      "native_name": "ไทย"
+    },
+    "tr": {
+      "name": "Turkish",
+      "aliases": [
+        "tr",
+        "tur"
+      ],
+      "search_names": [
+        "Turkish"
+      ],
+      "native_name": "Türkçe"
+    },
+    "uk": {
+      "name": "Ukrainian",
+      "aliases": [
+        "uk",
+        "ukr"
+      ],
+      "search_names": [
+        "Ukrainian"
+      ],
+      "native_name": "українська"
+    },
+    "ur": {
+      "name": "Urdu",
+      "aliases": [
+        "ur",
+        "urd"
+      ],
+      "search_names": [
+        "Urdu"
+      ],
+      "native_name": "اردو"
+    },
+    "uz": {
+      "name": "Uzbek",
+      "aliases": [
+        "uz",
+        "uzb"
+      ],
+      "search_names": [
+        "Uzbek"
+      ],
+      "native_name": "o‘zbek"
+    },
+    "vi": {
+      "name": "Vietnamese",
+      "aliases": [
+        "vi",
+        "vie"
+      ],
+      "search_names": [
+        "Vietnamese"
+      ],
+      "native_name": "Tiếng Việt"
+    },
+    "cy": {
+      "name": "Welsh",
+      "aliases": [
+        "cy",
+        "cym",
+        "wel"
+      ],
+      "search_names": [
+        "Welsh"
+      ],
+      "native_name": "Cymraeg"
+    }
+  },
+  "providers": {
+    "opensubtitles": {
+      "label": "OpenSubtitles",
+      "languages": {
+        "af": [
+          "af"
+        ],
+        "ar": [
+          "ar"
+        ],
+        "bg": [
+          "bg"
+        ],
+        "bn": [
+          "bn"
+        ],
+        "bs": [
+          "bs"
+        ],
+        "ca": [
+          "ca"
+        ],
+        "cs": [
+          "cs"
+        ],
+        "da": [
+          "da"
+        ],
+        "de": [
+          "de"
+        ],
+        "el": [
+          "el"
+        ],
+        "en": [
+          "en"
+        ],
+        "es": [
+          "es"
+        ],
+        "et": [
+          "et"
+        ],
+        "eu": [
+          "eu"
+        ],
+        "fa": [
+          "fa"
+        ],
+        "fi": [
+          "fi"
+        ],
+        "fr": [
+          "fr"
+        ],
+        "gl": [
+          "gl"
+        ],
+        "he": [
+          "he"
+        ],
+        "hi": [
+          "hi"
+        ],
+        "hr": [
+          "hr"
+        ],
+        "hu": [
+          "hu"
+        ],
+        "id": [
+          "id"
+        ],
+        "is": [
+          "is"
+        ],
+        "it": [
+          "it"
+        ],
+        "ja": [
+          "ja"
+        ],
+        "ko": [
+          "ko"
+        ],
+        "lt": [
+          "lt"
+        ],
+        "lv": [
+          "lv"
+        ],
+        "mk": [
+          "mk"
+        ],
+        "ml": [
+          "ml"
+        ],
+        "ms": [
+          "ms"
+        ],
+        "my": [
+          "my"
+        ],
+        "nl": [
+          "nl"
+        ],
+        "no": [
+          "no"
+        ],
+        "pl": [
+          "pl"
+        ],
+        "pt": [
+          "pt-pt"
+        ],
+        "pt-BR": [
+          "pt-br"
+        ],
+        "ro": [
+          "ro"
+        ],
+        "ru": [
+          "ru"
+        ],
+        "si": [
+          "si"
+        ],
+        "sk": [
+          "sk"
+        ],
+        "sl": [
+          "sl"
+        ],
+        "sq": [
+          "sq"
+        ],
+        "sr": [
+          "sr"
+        ],
+        "sv": [
+          "sv"
+        ],
+        "sw": [
+          "sw"
+        ],
+        "ta": [
+          "ta"
+        ],
+        "te": [
+          "te"
+        ],
+        "th": [
+          "th"
+        ],
+        "tr": [
+          "tr"
+        ],
+        "uk": [
+          "uk"
+        ],
+        "ur": [
+          "ur"
+        ],
+        "uz": [
+          "uz"
+        ],
+        "vi": [
+          "vi"
+        ],
+        "zh-Hans": [
+          "zh-cn"
+        ],
+        "zh-Hant": [
+          "zh-tw"
+        ],
+        "fil": [
+          "tl"
+        ]
+      },
+      "names": {
+        "af": "Afrikaans",
+        "ar": "Arabic",
+        "bg": "Bulgarian",
+        "bn": "Bengali",
+        "bs": "Bosnian",
+        "ca": "Catalan",
+        "cs": "Czech",
+        "da": "Danish",
+        "de": "German",
+        "el": "Greek",
+        "en": "English",
+        "es": "Spanish",
+        "et": "Estonian",
+        "eu": "Basque",
+        "fa": "Persian",
+        "fi": "Finnish",
+        "fr": "French",
+        "gl": "Galician",
+        "he": "Hebrew",
+        "hi": "Hindi",
+        "hr": "Croatian",
+        "hu": "Hungarian",
+        "id": "Indonesian",
+        "is": "Icelandic",
+        "it": "Italian",
+        "ja": "Japanese",
+        "ko": "Korean",
+        "lt": "Lithuanian",
+        "lv": "Latvian",
+        "mk": "Macedonian",
+        "ml": "Malayalam",
+        "ms": "Malay",
+        "my": "Burmese",
+        "nl": "Dutch",
+        "no": "Norwegian",
+        "pl": "Polish",
+        "pt-br": "Portuguese (Brazilian)",
+        "pt-pt": "Portuguese",
+        "ro": "Romanian",
+        "ru": "Russian",
+        "si": "Sinhalese",
+        "sk": "Slovak",
+        "sl": "Slovenian",
+        "sq": "Albanian",
+        "sr": "Serbian",
+        "sv": "Swedish",
+        "sw": "Swahili",
+        "ta": "Tamil",
+        "te": "Telugu",
+        "th": "Thai",
+        "tr": "Turkish",
+        "uk": "Ukrainian",
+        "ur": "Urdu",
+        "uz": "Uzbek",
+        "vi": "Vietnamese",
+        "zh-cn": "Chinese (simplified)",
+        "zh-tw": "Chinese (traditional)",
+        "tl": "Tagalog"
+      },
+      "source": "https://ai.opensubtitles.com/api-docs#infos"
+    },
+    "subdl": {
+      "label": "SubDL",
+      "languages": {
+        "ar": [
+          "AR"
+        ],
+        "bg": [
+          "BG"
+        ],
+        "bn": [
+          "BN"
+        ],
+        "bs": [
+          "BS"
+        ],
+        "ca": [
+          "CA"
+        ],
+        "cs": [
+          "CS"
+        ],
+        "da": [
+          "DA"
+        ],
+        "de": [
+          "DE"
+        ],
+        "el": [
+          "EL"
+        ],
+        "en": [
+          "EN"
+        ],
+        "es": [
+          "ES"
+        ],
+        "et": [
+          "ET"
+        ],
+        "eu": [
+          "EU"
+        ],
+        "fa": [
+          "FA"
+        ],
+        "fi": [
+          "FI"
+        ],
+        "fil": [
+          "TL"
+        ],
+        "fr": [
+          "FR"
+        ],
+        "fr-CA": [
+          "FR_CA"
+        ],
+        "ga": [
+          "GA"
+        ],
+        "gl": [
+          "GL"
+        ],
+        "he": [
+          "HE"
+        ],
+        "hi": [
+          "HI"
+        ],
+        "hr": [
+          "HR"
+        ],
+        "hu": [
+          "HU"
+        ],
+        "id": [
+          "ID"
+        ],
+        "is": [
+          "IS"
+        ],
+        "it": [
+          "IT"
+        ],
+        "ja": [
+          "JA"
+        ],
+        "kn": [
+          "KN"
+        ],
+        "ko": [
+          "KO"
+        ],
+        "ku": [
+          "KU"
+        ],
+        "lt": [
+          "LT"
+        ],
+        "lv": [
+          "LV"
+        ],
+        "mk": [
+          "MK"
+        ],
+        "ml": [
+          "ML"
+        ],
+        "ms": [
+          "MS"
+        ],
+        "my": [
+          "MY"
+        ],
+        "nl": [
+          "NL"
+        ],
+        "no": [
+          "NO"
+        ],
+        "pl": [
+          "PL"
+        ],
+        "pt": [
+          "PT"
+        ],
+        "pt-BR": [
+          "BR_PT"
+        ],
+        "ro": [
+          "RO"
+        ],
+        "ru": [
+          "RU"
+        ],
+        "si": [
+          "SI"
+        ],
+        "sk": [
+          "SK"
+        ],
+        "sl": [
+          "SL"
+        ],
+        "sq": [
+          "SQ"
+        ],
+        "sr": [
+          "SR",
+          "SR_CYRL"
+        ],
+        "sr-Cyrl": [
+          "SR_CYRL"
+        ],
+        "sr-Latn": [
+          "SR"
+        ],
+        "sv": [
+          "SV"
+        ],
+        "ta": [
+          "TA"
+        ],
+        "te": [
+          "TE"
+        ],
+        "th": [
+          "TH"
+        ],
+        "tr": [
+          "TR"
+        ],
+        "uk": [
+          "UK"
+        ],
+        "ur": [
+          "UR"
+        ],
+        "vi": [
+          "VI"
+        ],
+        "zh-Hans": [
+          "ZH"
+        ],
+        "zh-Hant": [
+          "ZH_BG"
+        ]
+      },
+      "names": {
+        "AR": "Arabic",
+        "BG": "Bulgarian",
+        "BN": "Bengali",
+        "BR_PT": "Portuguese (Brazil)",
+        "BS": "Bosnian",
+        "CA": "Catalan",
+        "CS": "Czech",
+        "DA": "Danish",
+        "DE": "German",
+        "EL": "Greek",
+        "EN": "English",
+        "ES": "Spanish",
+        "ET": "Estonian",
+        "EU": "Basque",
+        "FA": "Persian",
+        "FI": "Finnish",
+        "FR": "French",
+        "FR_CA": "French",
+        "GA": "Irish",
+        "GL": "Galician",
+        "HE": "Hebrew",
+        "HI": "Hindi",
+        "HR": "Croatian",
+        "HU": "Hungarian",
+        "ID": "Indonesian",
+        "IS": "Icelandic",
+        "IT": "Italian",
+        "JA": "Japanese",
+        "KN": "Kannada",
+        "KO": "Korean",
+        "KU": "Kurdish",
+        "LT": "Lithuanian",
+        "LV": "Latvian",
+        "MK": "Macedonian",
+        "ML": "Malayalam",
+        "MS": "Malay",
+        "MY": "Burmese",
+        "NL": "Dutch",
+        "NO": "Norwegian",
+        "PL": "Polish",
+        "PT": "Portuguese",
+        "RO": "Romanian",
+        "RU": "Russian",
+        "SI": "Sinhala",
+        "SK": "Slovak",
+        "SL": "Slovenian",
+        "SQ": "Albanian",
+        "SR": "Serbian",
+        "SR_CYRL": "Serbian",
+        "SV": "Swedish",
+        "TA": "Tamil",
+        "TE": "Telugu",
+        "TH": "Thai",
+        "TL": "Tagalog",
+        "TR": "Turkish",
+        "UK": "Ukrainian",
+        "UR": "Urdu",
+        "VI": "Vietnamese",
+        "ZH": "Chinese",
+        "ZH_BG": "Chinese"
+      },
+      "source": "https://github.com/subdl-maker/service.subtitles.subdl/blob/main/service.subtitles.subdl/resources/lib/subdl/languages.py"
+    },
+    "subsource": {
+      "label": "SubSource",
+      "languages": {
+        "af": [
+          "afrikaans"
+        ],
+        "ar": [
+          "arabic"
+        ],
+        "bg": [
+          "bulgarian"
+        ],
+        "bn": [
+          "bengali"
+        ],
+        "bs": [
+          "bosnian"
+        ],
+        "ca": [
+          "catalan"
+        ],
+        "cs": [
+          "czech"
+        ],
+        "cy": [
+          "welsh"
+        ],
+        "da": [
+          "danish"
+        ],
+        "de": [
+          "german"
+        ],
+        "el": [
+          "greek"
+        ],
+        "en": [
+          "english"
+        ],
+        "es": [
+          "spanish"
+        ],
+        "es-419": [
+          "spanish_latin_america"
+        ],
+        "es-ES": [
+          "spanish_spain"
+        ],
+        "et": [
+          "estonian"
+        ],
+        "eu": [
+          "basque"
+        ],
+        "fa": [
+          "farsi_persian"
+        ],
+        "fi": [
+          "finnish"
+        ],
+        "fil": [
+          "filipino",
+          "tagalog"
+        ],
+        "fr": [
+          "french"
+        ],
+        "fr-CA": [
+          "french_canada"
+        ],
+        "fr-FR": [
+          "french_france"
+        ],
+        "ga": [
+          "irish"
+        ],
+        "gl": [
+          "gaelician"
+        ],
+        "he": [
+          "hebrew"
+        ],
+        "hi": [
+          "hindi"
+        ],
+        "hr": [
+          "croatian"
+        ],
+        "hu": [
+          "hungarian"
+        ],
+        "id": [
+          "indonesian"
+        ],
+        "is": [
+          "icelandic"
+        ],
+        "it": [
+          "italian"
+        ],
+        "ja": [
+          "japanese"
+        ],
+        "kn": [
+          "kannada"
+        ],
+        "ko": [
+          "korean"
+        ],
+        "ku": [
+          "kurdish"
+        ],
+        "lt": [
+          "lithuanian"
+        ],
+        "lv": [
+          "latvian"
+        ],
+        "mk": [
+          "macedonian"
+        ],
+        "ml": [
+          "malayalam"
+        ],
+        "mr": [
+          "marathi"
+        ],
+        "ms": [
+          "malay"
+        ],
+        "my": [
+          "burmese"
+        ],
+        "ne": [
+          "nepali"
+        ],
+        "nl": [
+          "dutch"
+        ],
+        "no": [
+          "norwegian"
+        ],
+        "pl": [
+          "polish"
+        ],
+        "pt": [
+          "portuguese"
+        ],
+        "pt-BR": [
+          "brazilian_portuguese"
+        ],
+        "ro": [
+          "romanian"
+        ],
+        "ru": [
+          "russian"
+        ],
+        "si": [
+          "sinhala",
+          "sinhalese"
+        ],
+        "sk": [
+          "slovak"
+        ],
+        "sl": [
+          "slovenian"
+        ],
+        "sq": [
+          "albanian"
+        ],
+        "sr": [
+          "serbian"
+        ],
+        "sv": [
+          "swedish"
+        ],
+        "sw": [
+          "swahili"
+        ],
+        "ta": [
+          "tamil"
+        ],
+        "te": [
+          "telugu"
+        ],
+        "th": [
+          "thai"
+        ],
+        "tr": [
+          "turkish"
+        ],
+        "uk": [
+          "ukrainian"
+        ],
+        "ur": [
+          "urdu"
+        ],
+        "uz": [
+          "uzbek"
+        ],
+        "vi": [
+          "vietnamese"
+        ],
+        "yue": [
+          "chinese_cantonese"
+        ],
+        "zh-Hans": [
+          "chinese_bg_code",
+          "chinese_simplified",
+          "chinese",
+          "chinese_traditional",
+          "big_5_code"
+        ],
+        "zh-Hant": [
+          "chinese_bg_code",
+          "chinese_traditional",
+          "big_5_code",
+          "chinese_simplified",
+          "chinese"
+        ]
+      },
+      "names": {
+        "afrikaans": "Afrikaans",
+        "albanian": "Albanian",
+        "arabic": "Arabic",
+        "basque": "Basque",
+        "bengali": "Bengali",
+        "big_5_code": "Big 5 code",
+        "bosnian": "Bosnian",
+        "brazilian_portuguese": "Brazillian Portuguese",
+        "bulgarian": "Bulgarian",
+        "burmese": "Burmese",
+        "catalan": "Catalan",
+        "chinese": "Chinese",
+        "chinese_bg_code": "Chinese BG code",
+        "chinese_cantonese": "Chinese (Cantonese)",
+        "chinese_simplified": "Chinese (Simplified)",
+        "chinese_traditional": "Chinese (Traditional)",
+        "croatian": "Croatian",
+        "czech": "Czech",
+        "danish": "Danish",
+        "dutch": "Dutch",
+        "english": "English",
+        "estonian": "Estonian",
+        "farsi_persian": "Farsi/Persian",
+        "filipino": "Filipino",
+        "finnish": "Finnish",
+        "french": "French",
+        "french_canada": "French (Canada)",
+        "french_france": "French (France)",
+        "gaelician": "Gaelician",
+        "german": "German",
+        "greek": "Greek",
+        "hebrew": "Hebrew",
+        "hindi": "Hindi",
+        "hungarian": "Hungarian",
+        "icelandic": "Icelandic",
+        "indonesian": "Indonesian",
+        "irish": "Irish",
+        "italian": "Italian",
+        "japanese": "Japanese",
+        "kannada": "Kannada",
+        "korean": "Korean",
+        "kurdish": "Kurdish",
+        "latvian": "Latvian",
+        "lithuanian": "Lithuanian",
+        "macedonian": "Macedonian",
+        "malay": "Malay",
+        "malayalam": "Malayalam",
+        "marathi": "Marathi",
+        "nepali": "Nepali",
+        "norwegian": "Norwegian",
+        "polish": "Polish",
+        "portuguese": "Portuguese",
+        "romanian": "Romanian",
+        "russian": "Russian",
+        "serbian": "Serbian",
+        "sinhala": "Sinhala",
+        "sinhalese": "Sinhalese",
+        "slovak": "Slovak",
+        "slovenian": "Slovenian",
+        "spanish": "Spanish",
+        "spanish_latin_america": "Spanish (Latin America)",
+        "spanish_spain": "Spanish (Spain)",
+        "swahili": "Swahili",
+        "swedish": "Swedish",
+        "tamil": "Tamil",
+        "telugu": "Telugu",
+        "thai": "Thai",
+        "turkish": "Turkish",
+        "ukrainian": "Ukrainian",
+        "urdu": "Urdu",
+        "uzbek": "Uzbek",
+        "vietnamese": "Vietnamese",
+        "welsh": "Welsh",
+        "tagalog": "Tagalog"
+      },
+      "source": "https://subsource.net/api-docs"
+    }
+  }
+}
